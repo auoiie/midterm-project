@@ -1,0 +1,299 @@
+@import url('https://fonts.googleapis.com/css2?family=Metal+Mania&display=swap');
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: #000000;
+  color: #ffffff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+#root {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.app-container {
+  background-size: cover;
+  background-position: center;
+  min-height: 100vh;
+  min-width: 100vw;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.app-container::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 0;
+}
+
+.app-container > * {
+  z-index: 1;
+} /* to ensure content is above the overlay */
+
+button {
+  background-color: #4a0000;
+  color: white;
+  border: 1px solid #7c0000;
+  padding: 10px 20px;
+  margin: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+  border-radius: 5px;
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+button:hover {
+  background-color: #7c0000;
+  border-color: #a00000;
+}
+
+button:disabled {
+  background-color: #333; 
+  border-color: #555;  
+  color: #aaa;          
+  cursor: not-allowed;   
+  opacity: 0.6;          
+  pointer-events: auto;  
+}
+
+button:disabled:hover {
+  background-color: #333;
+  border-color: #555;    
+}
+
+input[type="text"] {
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #740000;
+  border-radius: 5px;
+  font-size: 1rem;
+  background-color: #000000;
+  color: #f0f0f0;
+}
+
+.start-screen h1 {
+  font-family: 'Metal Mania', cursive; 
+  font-size: 5rem; 
+  margin-bottom: 0.5rem;
+  color: #880000;
+  text-shadow: 2px 2px 4px rgba(53, 1, 1, 0.7);
+}
+
+.start-screen p {
+  font-size: 1.2rem;
+  color: rgb(139, 17, 17);
+  text-shadow: #330000 1px 1px 2px;
+  margin-bottom: 20px;
+}
+
+.start-screen form {
+    font-style: italic;
+    color:#a0a0a0;
+}
+
+.game-layout-container {
+  display: flex; 
+  width: 100%;
+  max-width: 1200px; 
+  min-height: 80vh; 
+  background-color: rgba(0, 0, 0, 0.432);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.5);
+}
+
+.main-story-area {
+  flex: 3;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; 
+  align-items: center;
+  padding: 30px;
+  text-align: center;
+  border-right: 2px solid #ff00003f;
+  box-sizing: border-box; 
+  gap: 30px;
+}
+
+.story-display {
+    background-color: rgba(117, 1, 1, 0.596);
+    padding: 25px;
+    border-radius: 8px;
+    max-width: 90%; 
+    max-height: 350px; 
+    overflow-y: auto; 
+    display: flex;
+    align-items: center; 
+    justify-content: center;
+}
+
+.story-text {
+  font-size: 1.2rem;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0;
+}
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  max-width: 700px;
+}
+
+.choices button {
+    flex-grow: 1;
+    min-width: 250px;
+    max-width: 45%;
+}
+/*sidebar for player stats and inventory */
+.sidebar-stats-inventory {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 20px 20px;
+  box-sizing: border-box;
+  overflow-y: hidden;
+}
+
+.player-stats {
+  background-color: transparent;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  margin-bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  width: 100%;
+}
+
+.player-stats h3 {
+    font-size: 1.5rem;
+    margin-bottom: 25px;
+    text-align: center;
+    width: 100%;
+}
+
+.player-stats h4 {
+    font-size: 1.2rem;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    text-align: left;
+    width: 100%;
+}
+
+.hp-display-wrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  width: 100%;
+}
+
+.hp-label {
+  font-weight: bold;
+  color: white;
+  margin-right: 10px;
+  font-size: 1.2rem;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+/* container for health bar */
+.health-bar-container {
+  width: 250px;
+  height: 30px;
+  background-color: #333;
+  border: 1px solid #7c0000;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+/*the filling part of the health bar */
+.health-bar-fill {
+  height: 100%;
+  background-color: #a00000;
+  transition: width 0.3s ease-in-out;
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+}
+
+.health-value-overlay {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    color: white;
+    font-size: 0.85rem;
+    font-weight: bold;
+    text-shadow: 1px 1px 2px rgba(0,0,0,0.8);
+}
+/*container for inventory item images */
+.inventory-images-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px; 
+  justify-content: center;
+  margin-top: 10px;
+  min-height: 50px;
+  align-items: center;
+  width: 100%;
+}
+/* individual inventory item image styling */
+.inventory-item-image {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  border: 1px solid #555;
+  border-radius: 5px;
+  padding: 5px;
+  background-color: #2a2a2a;
+  transition: transform 0.2s ease-in-out;
+  cursor: help;
+}
+
+.inventory-item-image:hover {
+  transform: scale(1.1);
+  border-color: #a00000;
+}
+
+.game-over, .victory-screen {
+  background-color: rgba(0, 0, 0, 0.85);
+  padding: 40px;
+  border-radius: 10px;
+  border: 2px solid #8b0000;
+  max-width: 600px;
+}
+.game-over {
+    border-color: #8b0000;
+    box-shadow: 0 0 20px rgba(139, 0, 0, 0.5);
+}
+
+.victory-screen {
+    border-color: #014701;
+    box-shadow: 0 0 20px rgba(2, 139, 20, 0.5);
+}
